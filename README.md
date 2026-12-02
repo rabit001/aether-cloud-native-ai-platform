@@ -14,7 +14,9 @@ A Kubernetes-oriented reference architecture for AI inference, supporting servic
 
 </div>
 
-> **Project status:** The Meshery design has been submitted to the Meshery Catalog and is awaiting maintainer review. Catalog publication is not yet confirmed.
+> **Meshery Catalog:** Published. The AETHER design was approved by Meshery maintainers and is available in the public Catalog.
+
+[**View AETHER in the Meshery Catalog**](https://cloud.meshery.io/catalog/content/catalog/aether-933ead3b-8991-4274-bf96-4f12191f03d3)
 
 ## Architecture overview
 
@@ -60,14 +62,14 @@ AETHER's Meshery design contains **19 components** and **32 relationships**.
 | [architecture/AETHER.yml](architecture/AETHER.yml) | Meshery Kanvas design export |
 | [docs/architecture.md](docs/architecture.md) | Component inventory and architecture intent |
 | [docs/deployment-notes.md](docs/deployment-notes.md) | Prerequisites and deployment checks |
-| [PROGRESS.md](PROGRESS.md) | Work completed and current review status |
+| [PROGRESS.md](PROGRESS.md) | Work completed and current project status |
 | [screenshots/](screenshots/) | Architecture evidence |
 
 ## Validation and scope
 
 The design was reported as passing Meshery validation with **zero validation errors** after the Redis --appendonly argument was corrected to the string "yes".
 
-**Important:** This repository currently documents an architecture design. Meshery schema validation is not proof of Kubernetes deployment, successful rollouts, live inference, service connectivity, or functioning monitoring. Those require separate testing in a target cluster.
+**Important:** This repository currently documents an architecture design. Meshery schema validation and Catalog publication are not proof of Kubernetes deployment, successful rollouts, live inference, service connectivity, or functioning monitoring. Those require separate testing in a target cluster.
 
 Before deployment, review [Deployment Notes](docs/deployment-notes.md), including storage provisioning, metrics-server, model availability, credentials, Prometheus scrape targets, NetworkPolicy enforcement, ingress configuration, and resource sizing.
 
@@ -77,9 +79,11 @@ Before deployment, review [Deployment Notes](docs/deployment-notes.md), includin
 - The Grafana Secret represented in the design is a placeholder. Replace it with an environment-specific secret before deployment.
 - Review network exposure and authentication before using any service outside a trusted test environment.
 
-## Meshery Catalog
+## Meshery Catalog publication
 
-The design was submitted for Meshery Catalog publication and is **pending maintainer review**. The repository will be updated if maintainers request changes or the listing is approved.
+The AETHER design was approved for publication by Meshery maintainers. Other users can now view and clone the design and collaborate on it in Kanvas.
+
+**[Open the published AETHER Catalog entry](https://cloud.meshery.io/catalog/content/catalog/aether-933ead3b-8991-4274-bf96-4f12191f03d3)**
 
 ## License
 

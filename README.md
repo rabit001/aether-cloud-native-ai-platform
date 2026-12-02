@@ -4,7 +4,9 @@ AETHER is a Kubernetes-oriented architecture for an AI inference platform using 
 
 > **Status:** Submitted to the Meshery Catalog; awaiting maintainer review. Catalog publication is not yet confirmed.
 
-## Architecture at a glance
+## Architecture overview
+
+![AETHER Meshery architecture overview](screenshots/aether-overview.png.png)
 
 The Meshery design currently contains **19 components** and **32 relationships**.
 
@@ -21,17 +23,18 @@ The Meshery design currently contains **19 components** and **32 relationships**
 ├── README.md
 ├── PROGRESS.md
 ├── architecture/
-│   └── AETHER_FINAL_IMPORT.yml
+│   ├── AETHER.yml
+│   └── README.md
 ├── docs/
 │   ├── architecture.md
 │   └── deployment-notes.md
 └── screenshots/
-    └── .gitkeep
+    └── aether-overview.png.png
 ```
 
 ## Files
 
-- [`architecture/AETHER_FINAL_IMPORT.yml`](architecture/AETHER_FINAL_IMPORT.yml): Meshery Kanvas design export.
+- [`architecture/AETHER.yml`](architecture/AETHER.yml): Meshery Kanvas design export.
 - [`docs/architecture.md`](docs/architecture.md): component overview and design intent.
 - [`docs/deployment-notes.md`](docs/deployment-notes.md): environment prerequisites and items to verify before deployment.
 - [`PROGRESS.md`](PROGRESS.md): project progress and current Catalog review status.

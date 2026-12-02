@@ -1,24 +1,47 @@
-# AETHER - Cloud-Native AI Platform
+<div align="center">
 
-AETHER is a Kubernetes-oriented architecture for an AI inference platform using Ollama, Redis, Prometheus, and Grafana.
+# AETHER
+### Cloud-Native AI Platform Architecture
 
-> **Status:** Submitted to the Meshery Catalog; awaiting maintainer review. Catalog publication is not yet confirmed.
+A Kubernetes-oriented reference architecture for AI inference, supporting services, and observability, modeled in Meshery Kanvas.
+
+[![Meshery](https://img.shields.io/badge/Designed%20with-Meshery-00B39F?logo=meshery&logoColor=white)](https://meshery.io/)
+[![Kubernetes](https://img.shields.io/badge/Platform-Kubernetes-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)
+[![Ollama](https://img.shields.io/badge/AI-Ollama-black)](https://ollama.com/)
+[![Redis](https://img.shields.io/badge/Data-Redis-DC382D?logo=redis&logoColor=white)](https://redis.io/)
+[![Prometheus](https://img.shields.io/badge/Monitoring-Prometheus-E6522C?logo=prometheus&logoColor=white)](https://prometheus.io/)
+[![Grafana](https://img.shields.io/badge/Dashboards-Grafana-F46800?logo=grafana&logoColor=white)](https://grafana.com/)
+
+</div>
+
+> **Project status:** The Meshery design has been submitted to the Meshery Catalog and is awaiting maintainer review. Catalog publication is not yet confirmed.
 
 ## Architecture overview
 
 ![AETHER Meshery architecture overview](screenshots/aether-overview.png.png)
 
-The Meshery design currently contains **19 components** and **32 relationships**.
+AETHER's Meshery design contains **19 components** and **32 relationships**.
 
-- **AI inference:** Ollama Deployment and Service
-- **Supporting data service:** Redis Deployment and Service
-- **Observability:** Prometheus and Grafana Deployments and Services
-- **Kubernetes configuration:** Namespace, ConfigMap, Secret, PersistentVolumeClaim, Ingress, HorizontalPodAutoscaler, and NetworkPolicy
-- **Design format:** Meshery `designs.meshery.io/v1beta3`
+| Layer | Components | Purpose |
+|---|---|---|
+| AI inference | Ollama Deployment and Service | Hosts the model-inference service |
+| Supporting data | Redis Deployment and Service | Provides a supporting in-memory data service |
+| Observability | Prometheus and Grafana Deployments and Services | Represents metrics collection and dashboards |
+| Persistence | Ollama model-cache PersistentVolumeClaim | Models persistent storage for model data |
+| Traffic and scaling | Grafana Ingress and Ollama HorizontalPodAutoscaler | Represents ingress and autoscaling configuration |
+| Cluster configuration | Namespace, ConfigMap, Secret, NetworkPolicy | Groups and configures platform resources |
 
-## Repository structure
+## Technology stack
 
-```text
+- **Architecture modeling:** Meshery Kanvas
+- **Container orchestration target:** Kubernetes
+- **Inference runtime:** Ollama
+- **Supporting data service:** Redis
+- **Metrics and dashboards:** Prometheus and Grafana
+
+## Repository contents
+
+~~~text
 .
 ├── README.md
 ├── PROGRESS.md
@@ -30,24 +53,33 @@ The Meshery design currently contains **19 components** and **32 relationships**
 │   └── deployment-notes.md
 └── screenshots/
     └── aether-overview.png.png
-```
+~~~
 
-## Files
+| Path | Description |
+|---|---|
+| [architecture/AETHER.yml](architecture/AETHER.yml) | Meshery Kanvas design export |
+| [docs/architecture.md](docs/architecture.md) | Component inventory and architecture intent |
+| [docs/deployment-notes.md](docs/deployment-notes.md) | Prerequisites and deployment checks |
+| [PROGRESS.md](PROGRESS.md) | Work completed and current review status |
+| [screenshots/](screenshots/) | Architecture evidence |
 
-- [`architecture/AETHER.yml`](architecture/AETHER.yml): Meshery Kanvas design export.
-- [`docs/architecture.md`](docs/architecture.md): component overview and design intent.
-- [`docs/deployment-notes.md`](docs/deployment-notes.md): environment prerequisites and items to verify before deployment.
-- [`PROGRESS.md`](PROGRESS.md): project progress and current Catalog review status.
+## Validation and scope
 
-## Validation
+The design was reported as passing Meshery validation with **zero validation errors** after the Redis --appendonly argument was corrected to the string "yes".
 
-The design was reported as passing Meshery validation with zero validation errors after correcting the Redis `--appendonly` argument to the string `yes`.
+**Important:** This repository currently documents an architecture design. Meshery schema validation is not proof of Kubernetes deployment, successful rollouts, live inference, service connectivity, or functioning monitoring. Those require separate testing in a target cluster.
 
-Schema validation does **not** prove that workloads will deploy or operate successfully on a Kubernetes cluster. Review the deployment notes before using this architecture.
+Before deployment, review [Deployment Notes](docs/deployment-notes.md), including storage provisioning, metrics-server, model availability, credentials, Prometheus scrape targets, NetworkPolicy enforcement, ingress configuration, and resource sizing.
 
 ## Security
 
-Do not commit real credentials, tokens, kubeconfig files, or private cluster details. The Grafana Secret in the design is a placeholder and must be replaced with an environment-specific secret before deployment.
+- Never commit real passwords, tokens, kubeconfig files, or private cluster details.
+- The Grafana Secret represented in the design is a placeholder. Replace it with an environment-specific secret before deployment.
+- Review network exposure and authentication before using any service outside a trusted test environment.
+
+## Meshery Catalog
+
+The design was submitted for Meshery Catalog publication and is **pending maintainer review**. The repository will be updated if maintainers request changes or the listing is approved.
 
 ## License
 
